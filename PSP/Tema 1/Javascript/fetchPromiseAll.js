@@ -18,7 +18,6 @@ Promise.all(urls.map(fetchUrl))
         console.log('='.repeat(59));
         let records = results.map(result => result.records).flat();
         for (let record of records) {
-            // Nombre alineado a la izquierda (25 caracteres), precio a la derecha
             console.log(
                 record.nom.padEnd(25, ' ') +
                 record.preu.toFixed(2).padStart(7, ' ') +

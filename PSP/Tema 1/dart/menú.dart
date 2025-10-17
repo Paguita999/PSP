@@ -22,7 +22,6 @@ void main() async {
     final results = await Future.wait(urls.map(fetchUrl));
     final pizzas = <Map<String, dynamic>>[];
 
-    // Extraer las pizzas de cada página
     for (var result in results) {
       if (result['records'] != null) {
         pizzas.addAll(List<Map<String, dynamic>>.from(result['records']));
@@ -35,7 +34,6 @@ void main() async {
     for (var pizza in pizzas) {
       final name = pizza['nom'] ?? '';
       final price = pizza['preu'] ?? '';
-      // Ajustar el nombre a 25 caracteres, alineado a la izquierda
       print('${name.padRight(25)}${price.toString().padLeft(6)}€');
     }
   } catch (e) {

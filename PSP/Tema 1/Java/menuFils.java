@@ -11,9 +11,9 @@ public class menuFils {
         System.out.println("=".repeat(60));
 
         int pageSize = 4;
-        int tamañoPool = 5; // Número de hilos en el pool
+        int tamañoPool = 5;
         ArrayList<String> todasLasPizzas = new ArrayList<>();
-        ExecutorService executor = Executors.newFixedThreadPool(5);
+        ExecutorService executor = Executors.newFixedThreadPool(tamañoPool);
         AtomicInteger paginaActual = new AtomicInteger(1);
 
         Runnable tarea = new Runnable() {
@@ -23,7 +23,6 @@ public class menuFils {
                 ProcesadorPagina procesador = new ProcesadorPagina(pagina, pageSize, todasLasPizzas);
                 procesador.run();
 
-                // Si la página no es la última y el pool sigue abierto, lanza otra tarea
                 if (!procesador.esUltimaPagina() &&
                     !executor.isShutdown() &&
                     !ProcesadorPagina.ultimaPaginaDetectada) {

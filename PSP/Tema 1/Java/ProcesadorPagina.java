@@ -8,7 +8,7 @@ public class ProcesadorPagina implements Runnable {
     private int tamañoPagina;
     private ArrayList<String> pizzasResultado;
     private boolean esUltimaPagina;
-    public static volatile boolean ultimaPaginaDetectada = false; // bandera global
+    public static volatile boolean ultimaPaginaDetectada = false;
 
     public ProcesadorPagina(int numeroPagina, int tamañoPagina, ArrayList<String> pizzasResultado) {
         this.numeroPagina = numeroPagina;
@@ -47,14 +47,12 @@ public class ProcesadorPagina implements Runnable {
 
             String jsonResponse = response.toString();
 
-            // Extraer total_count y per_page de ESTA página específica
             int totalCount = extraerTotalCount(jsonResponse);
             int perPage = extraerPerPage(jsonResponse);
 
-            // Verificar si es la última página
             if (totalCount < perPage) {
                 this.esUltimaPagina = true;
-                ultimaPaginaDetectada = true; // avisar a todos los hilos
+                ultimaPaginaDetectada = true;
             }
 
             ArrayList<String> pizzasPagina = procesarJsonPagina(jsonResponse);

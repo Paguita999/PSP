@@ -17,11 +17,9 @@ public class menuProcesos {
         int pageSize = 4;
         boolean hayMasPaginas = true;
         
-        // Procesar por bloques según número de núcleos
         while (hayMasPaginas) {
             List<ProcessInfo> bloqueProcesos = new ArrayList<>();
             
-            // Lanzar un bloque de procesos (tantos como núcleos)
             for (int i = 0; i < nucleos && hayMasPaginas; i++) {
                 try {
                     ProcessBuilder pb = new ProcessBuilder();
@@ -38,7 +36,6 @@ public class menuProcesos {
                 }
             }
             
-            // Procesar resultados del bloque actual
             for (ProcessInfo info : bloqueProcesos) {
                 try {
                     StringBuilder response = new StringBuilder();
@@ -51,12 +48,10 @@ public class menuProcesos {
                         }
                     }
                     
-                    // Esperar a que el proceso termine
                     info.proceso.waitFor();
                     
                     String jsonResponse = response.toString();
                     
-                    // Verificar si es la última página
                     int totalCount = Integer.parseInt(extractTotalCount(jsonResponse));
                     int perPage = Integer.parseInt(extractPerPage(jsonResponse));
                     
@@ -64,7 +59,6 @@ public class menuProcesos {
                         hayMasPaginas = false;
                     }
                     
-                    // Procesar pizzas de esta página
                     ArrayList<String> pizzasPagina = procesarJsonPagina(jsonResponse, info.pagina);
                     todasLasPizzas.addAll(pizzasPagina);
                     
@@ -74,7 +68,6 @@ public class menuProcesos {
                 }
             }
             
-            // Pequeña pausa entre bloques para no saturar
             try {
                 Thread.sleep(100);
             } catch (InterruptedException e) {
@@ -170,7 +163,6 @@ public class menuProcesos {
         }
     }
     
-    // Clase auxiliar para almacenar información del proceso
     static class ProcessInfo {
         Process proceso;
         int pagina;
